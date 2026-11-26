@@ -4,10 +4,15 @@ Pure Python, zero UI imports, zero cloud/AWS imports. Coordinates carry
 their CRS, vertical datum, epoch, and accuracy with them -- always.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 from .datums import VerticalDatum
-from .directory import find_entry, load_entries, require_sourced_relationship
+from .directory import (
+    find_entry,
+    load_current_entries,
+    load_entries,
+    require_sourced_relationship,
+)
 from .errors import (
     DatumMismatchError,
     EpochMismatchError,
@@ -43,6 +48,7 @@ __all__ = [
     "check_for_updates",
     "check_license_key",
     "find_entry",
+    "load_current_entries",
     "load_entries",
     "parse_crs",
     "require_sourced_relationship",

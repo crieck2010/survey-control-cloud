@@ -1,0 +1,139 @@
+{
+ "manifest_version": "1.0",
+ "project": "Survey Control Cloud",
+ "phase": "Phase 2 - NBS bathymetry ingest",
+ "dataset": {
+  "name": "NOAA BlueTopo - National Bathymetric Source (NBS)",
+  "tile_id": "BH4ZZ5GQ",
+  "file": "BlueTopo_BH4ZZ5GQ_20260922.tiff",
+  "source_url": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4ZZ5GQ/BlueTopo_BH4ZZ5GQ_20260922.tiff",
+  "rat_url": "https://noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4ZZ5GQ/BlueTopo_BH4ZZ5GQ_20260922.tiff.aux.xml",
+  "registry_url": "https://registry.opendata.aws/noaa-bathymetry/",
+  "tile_scheme": "BlueTopo_Tile_Scheme_20261125_160946.gpkg",
+  "resolution_as_published": "4m",
+  "retrieved": "2026-11-26",
+  "sha256_geotiff": "f948720e81f0a759634ad50638402ec6821ff897d08f74c14c2973ef55e52b22",
+  "file_size_bytes": 7736786,
+  "artist": "NOAA Office of Coast Survey",
+  "copyright": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_datetime": "2026:09:22 12:58:07"
+ },
+ "source_metadata": {
+  "crs_wkt": "COMPD_CS[\"NAD83 / UTM zone 19N + navd88\",PROJCS[\"NAD83 / UTM zone 19N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-69],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26919\"]],VERT_CS[\"navd88\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Up\",UP]]]",
+  "vertical_datum_wkt": "VERTCRS[\"navd88\",VDATUM[\"navd88\"],CS[vertical,1],AXIS[\"gravity-related height (H)\",up,LENGTHUNIT[\"metre\",1]],REMARK[\"vdatum=vdatum_4.2_20210603,vyperdatum=0.1.17,base_datum=[NAD83(2011)],regions=[MENHMAgome23_8301],pipelines=[+proj=pipeline +step +proj=vgridshift grids=core\\geoid12b\\g2012bu0.gtx]\"]]",
+  "image_description": "\n    These data are not for navigation; please see NOAA\u2019s Electronic Navigational Charts (https://nauticalcharts.noaa.gov/charts/noaa-enc.html) site to access navigational products.\n    This dataset is a multi-layered raster and part of NOAA Office of Coast Survey BlueTopo bathymetry.  This product may include preliminary and unqualified information and as such may contain position and depth errors and/or other quality issues. Products generated with these data are not to be used for measurements or navigation. Furthermore, BlueTopo is not on a navigational vertical datum.\n    The user assumes the entire risk related to the use of these products. NOAA Office of Coast Survey (OCS) is providing these products \u201cas-is\u201d and OCS disclaims any and all warranties, whether express or implied, including any implied warranties of merchantability or fitness for a particular purpose. In no event will OCS be liable to you or any third party for any direct, indirect, incidental, consequential, special, or exemplary damages or lost profit resulting from any use or misuse of these data. \n    The bathymetry is compiled from multiple sources with varying quality and includes forms of interpolation. The bathymetric quality and interpolation is described through the vertical uncertainty layer and the associated data quality raster attribute table.\n    When using this National Bathymetric Source (NBS) product in publications and presentations please acknowledge that data used in this project/study was derived from NOAA Office of Coast Survey BlueTopo product.\n    The vertical coordinate reference system for this product is NAVD88 and is further described in the private GDAL_METADATA TIFF tag as VERTICALDATUMWKT.\n    For further information please contact OCS.NBS@noaa.gov\n    ",
+  "grid": {
+   "width": 1584,
+   "height": 2129,
+   "band_count": 3,
+   "dtypes": [
+    "float32",
+    "float32",
+    "float32"
+   ],
+   "pixel_size": [
+    4.0,
+    4.0
+   ],
+   "nodata": "NaN"
+  },
+  "bands": [
+   {
+    "index": 1,
+    "description": "Elevation",
+    "statistics": {
+     "minimum": "-29.450000762939",
+     "maximum": "31.739999771118",
+     "mean": "-3.9600648546021",
+     "stddev": "10.4893242029",
+     "valid_percent": "58.59"
+    }
+   },
+   {
+    "index": 2,
+    "description": "Uncertainty",
+    "statistics": {
+     "minimum": "0.12999999523163",
+     "maximum": "89.099998474121",
+     "mean": "2.1253278930149",
+     "stddev": "6.7254127717152",
+     "valid_percent": "58.59"
+    }
+   },
+   {
+    "index": 3,
+    "description": "Contributor",
+    "statistics": {
+     "minimum": "0",
+     "maximum": "1603404",
+     "mean": "118637.97894607",
+     "stddev": "220639.96458535",
+     "valid_percent": "58.59"
+    }
+   }
+  ]
+ },
+ "normalized_metadata": {
+  "horizontal_crs_native": "EPSG:26919 (NAD83 / UTM zone 19N)",
+  "horizontal_crs_output_points": "EPSG:4326 (WGS 84 longitude/latitude)",
+  "vertical_datum": "NAVD88",
+  "vertical_datum_basis": "As stated in the dataset's own metadata (TIFFTAG_IMAGEDESCRIPTION and the compound CRS / VERTICALDATUMWKT tag of the GeoTIFF).",
+  "coordinate_epoch": null,
+  "coordinate_epoch_note": "No coordinate epoch is stated in the dataset metadata. The VERTICALDATUMWKT remark names the NAD83(2011) realization; a realization is not an epoch, and none is invented here.",
+  "accuracy": "Per-cell vertical uncertainty is published in band 2 ('Uncertainty', metres) and carried into every output record; no single dataset-wide accuracy value is published or claimed."
+ },
+ "processing": {
+  "transformations_applied": [
+   "Horizontal re-expression of sampled point coordinates from EPSG:26919 (native grid) to EPSG:4326 (CSV longitude/latitude columns), via pyproj. Native easting/northing are also retained on every record."
+  ],
+  "vertical_transformation_applied": null,
+  "vertical_transformation_note": "None. Elevations are carried exactly as published, on NAVD88. Any conversion to a tidal datum must go through the Phase 1 sourced-separation rules and is not part of ingest.",
+  "resampling": "None. The normalized output is a stride-8 sample of native 4 m grid cells (cell-centre points, no interpolation).",
+  "clip_lonlat": [
+   -70.72,
+   43.055,
+   -70.67,
+   43.11
+  ],
+  "valid_cell_percent_band1": "58.59"
+ },
+ "outputs": {
+  "normalized_csv": "elevations_full.csv",
+  "sample_csv": "sample_elevations.csv",
+  "record_count": 16378,
+  "elevation_m_stats_sampled": {
+   "count": 16378,
+   "min": -24.31999969482422,
+   "max": 31.639999389648438,
+   "mean": -1.0177970429873764
+  },
+  "vertical_uncertainty_m_stats_sampled": {
+   "count": 16378,
+   "min": 0.14000000059604645,
+   "max": 85.0,
+   "mean": 2.231903767826677
+  },
+  "bounding_box_lonlat": {
+   "min_lon": -70.72536235437818,
+   "min_lat": 43.048615583571504,
+   "max_lon": -70.64965600009764,
+   "max_lat": 43.126416194914874
+  },
+  "bounding_box_native": {
+   "left": 359478.0,
+   "bottom": 4767658.0,
+   "right": 365814.0,
+   "top": 4776174.0
+  }
+ },
+ "s3": {
+  "status": "not_uploaded",
+  "reason": "No AWS credentials are available in this environment (no aws CLI, no ~/.aws, no AWS access-key environment variables), so no upload was attempted or claimed.",
+  "target_bucket": "survey-control-cloud-data",
+  "target_keys": [
+   "nbs/portsmouth/BH4ZZ5GQ/elevations_full.csv",
+   "nbs/portsmouth/BH4ZZ5GQ/manifest.json"
+  ],
+  "ready_to_run": "See pipelines/README.md for the exact commands."
+ }
+}

@@ -101,3 +101,33 @@ discipline; it does not stamp anything.
 ## License
 
 MIT. See `LICENSE`.
+
+## Phase 2: data and the directory, with real sourced values
+
+- **Tidal Datum Directory v0.2.0** (`tidal_datum_directory/entries.v0.2.0.json`;
+  the v0.1.0 seed is kept untouched). For Portsmouth (8423898),
+  Portland (8418150), and Boston (8443970): tidal epoch 1983–2001,
+  station coordinates, and the datum elevations published on each
+  station's NOAA CO-OPS datum record, retrieved 2026-11-26. The
+  MLLW-to-NAVD88 separation is computed from the two published
+  elevations above station datum, arithmetic shown in each entry:
+  Portsmouth **−1.524 m**, Portland **−1.601 m**, Boston **−1.678 m**
+  (MLLW sits that far below NAVD88). Those relationships are verified
+  and now consumable through the engine's sourced-relationship rules.
+  The NAD83 ellipsoid relationships remain **unverified**: the VDatum
+  download entry points linked from NOAA's own pages returned 404 on
+  2026-11-26, and no substitute computation was recorded in VDatum's
+  place — each entry carries the full blocker note. CO-OPS publishes
+  no uncertainties, so uncertainty fields are null, not estimated.
+- **Bathymetry ingest** (`pipelines/`): one NOAA National
+  Bathymetric Source (BlueTopo) tile, **BH4ZZ5GQ** — Portsmouth
+  Harbor / Piscataqua River mouth, 4 m, UTM 19N — ingested end to
+  end: download (SHA-256 verified against the official tile scheme),
+  metadata inspection, stride-sampled normalized CSV, and a manifest
+  (`data/ingest/portsmouth_bh4zz5gq/`). The tile's own metadata states
+  its vertical datum: **NAVD88** — not a navigational (tidal) datum.
+  It states no coordinate epoch, and the manifest records that
+  absence rather than inventing one. No vertical transformation is
+  applied during ingest. S3 upload is documented and ready to run in
+  `pipelines/README.md` but was **not** run: the build environment
+  has no AWS credentials, and the manifest says so.

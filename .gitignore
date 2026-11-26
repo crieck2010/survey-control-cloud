@@ -12,3 +12,10 @@ htmlcov/
 .DS_Store
 .idea/
 .vscode/
+
+# Phase 2 data downloads and full-size ingest outputs (manifests and
+# small samples are committed; grids and full CSVs are not)
+data/downloads/
+*.tiff
+*.tiff.aux.xml
+elevations_full.csv

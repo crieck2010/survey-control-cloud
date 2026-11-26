@@ -55,7 +55,9 @@ class TestMetadataCarried:
             assert record["vertical_datum"] == "NAVD88"
             assert record["epoch_decimal_year"] == 2010.0
             assert record["accuracy_horizontal_m"] == 0.02
-        assert prov.engine_version == "0.1.0"
+        import survey_control_cloud
+
+        assert prov.engine_version == survey_control_cloud.__version__
         assert prov.pyproj_version
         assert any("epoch carried" in op for op in prov.operations)
 

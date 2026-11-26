@@ -1,4 +1,11 @@
+import sys
+from pathlib import Path
+
 import pytest
+
+# Pipelines live at the repo root (outside the engine package); make
+# them importable in tests without installing anything extra.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from survey_control_cloud import (
     Accuracy,

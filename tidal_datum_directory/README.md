@@ -38,3 +38,26 @@ Design goal: this directory should outgrow the project. If it is done well, it b
 ## Status
 
 Seed. Focus area: Portsmouth Harbor, the Piscataqua River, and Great Bay, NH, with Portland, ME and Boston, MA included as neighboring reference localities. Verification of all numeric values is Phase 2 work under the Survey Control Cloud charter v1.1.0.
+
+## Release v0.2.0 (2026-11-26)
+
+`entries.v0.2.0.json` is the current release; `entries.seed.json`
+(v0.1.0) is kept untouched as the prior release.
+
+What changed: for Portsmouth (8423898), Portland (8418150), and Boston
+(8443970), the tidal epoch (1983–2001), station coordinates, and the
+published datum elevations were pulled from each station's NOAA CO-OPS
+datum record (the MDAPI datums resource, units=metric), and the
+MLLW-to-NAVD88 separation was computed from the two published
+elevations above station datum, with the arithmetic recorded in each
+entry: Portsmouth −1.524 m, Portland −1.601 m, Boston −1.678 m (the
+MLLW surface sits that far below NAVD88). Those relationships are
+marked verified. CO-OPS publishes no uncertainty for the values, so
+uncertainty stays null.
+
+The NAD83 ellipsoid relationships remain unverified in v0.2.0: the
+VDatum download entry points linked from NOAA's own pages returned
+404 on 2026-11-26, VDatum is a Java desktop tool plus regional grids
+behind that download flow, and no substitute (such as a GEOID-model
+computation) was recorded in VDatum's place. Each entry's ellipsoid
+relationship carries the full blocker note.
