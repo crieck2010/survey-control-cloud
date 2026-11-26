@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "survey-control-cloud"
+version = "0.1.0"
+description = "Datum- and epoch-aware coordinate transformation engine. Depth below what?"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Charlie Rieck" }]
+requires-python = ">=3.10"
+dependencies = ["pyproj>=3.6"]
+keywords = ["surveying", "geodesy", "datums", "bathymetry", "coordinates"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
